@@ -25,7 +25,10 @@ param(
   [switch]$SinPush
 )
 
-$ErrorActionPreference = 'Stop'
+# 'Continue': git escribe avisos de progreso por stderr y en Windows PowerShell 5.1
+# con 'Stop' eso se convierte en error terminante aunque el comando haya funcionado.
+# Validamos explícitamente $LASTEXITCODE después de cada comando nativo.
+$ErrorActionPreference = 'Continue'
 if (-not $RepoDir) { $RepoDir = Split-Path -Parent $PSScriptRoot }
 $RepoDir = (Resolve-Path -LiteralPath $RepoDir).Path
 
@@ -73,9 +76,10 @@ try {
   if ($statusLines.Count -gt 0) {
     Write-Log ("Cambios detectados:`n" + ($statusLines -join "`n"))
     & git -C $RepoDir add -A 2>&1 | ForEach-Object { Write-Log ("  " + [string]$_) }
+    if ($LASTEXITCODE -ne 0) { throw "git add falló." }
     if (-not $Mensaje) {
       $datosPath = Join-Path $RepoDir 'data\datos.json'
-      $datos = [System.IO.File]::ReadAllText($datosPath, [System.Text.Encoding]::UTF8) | ConvertFrom-Json
+      $datos = [System.IO.File]::ReadAllText($datosPath, [System.Text.Encoding]::UTF8) | ConvertFrom-Json -ErrorAction Stop
       $Mensaje = "Actualizar datos del reporte (fuente {0}, {1})" -f $datos.meta.fuenteActualizada, $datos.meta.fuenteSha256.Substring(0, 8)
     }
     & git -C $RepoDir commit -m $Mensaje 2>&1 | ForEach-Object { Write-Log ("  " + [string]$_) }
@@ -87,7 +91,8 @@ try {
 
   if ($SinPush) { Write-Log "Modo -SinPush: no se empuja a GitHub."; exit 0 }
 
-  & git -C $RepoDir fetch origin 2>&1 | Out-Null
+  $fetchOut = & git -C $RepoDir fetch origin 2>&1
+  if ($LASTEXITCODE -ne 0) { throw ("git fetch falló: " + (($fetchOut | ForEach-Object { [string]$_ }) -join ' ')) }
   $ahead = (& git -C $RepoDir rev-list --count 'origin/main..HEAD' 2>$null | Select-Object -First 1)
   $aheadNum = 0
   if ($ahead -and [int]::TryParse(([string]$ahead).Trim(), [ref]$aheadNum)) { } else { $aheadNum = 0 }
