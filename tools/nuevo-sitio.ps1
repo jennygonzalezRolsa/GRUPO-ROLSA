@@ -31,7 +31,8 @@ param(
   [switch]$DesdeEsteSitio
 )
 
-$ErrorActionPreference = 'Stop'
+# 'Continue' evita que la salida de error normal de gh/git (p. ej. repo inexistente) detenga el script.
+$ErrorActionPreference = 'Continue'
 
 # PATH: git, gh y ssh de Git for Windows
 foreach ($d in @("$env:ProgramFiles\Git\cmd", "$env:ProgramFiles\Git\usr\bin", "$env:LOCALAPPDATA\Microsoft\WinGet\Links", "$env:LOCALAPPDATA\Microsoft\WinGet\Packages\GitHub.cli_Microsoft.Winget.Source_8wekyb3d8bbwe\bin")) {
