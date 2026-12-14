@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ausencias no cubiertas · Región 2026 | Grupo Rolsa</title>
+  <meta name="description" content="Tablero regional de ausencias no cubiertas y cobertura de personal en Centroamérica. Marzo – Octubre 2026. Grupo Rolsa · CANAM Centroamérica.">
+  <meta name="author" content="Jenny González — Grupo Rolsa">
+  <meta name="theme-color" content="#0f3d4c">
+  <meta property="og:title" content="Ausencias no cubiertas · Región 2026 | Grupo Rolsa">
+  <meta property="og:description" content="Evolución mensual y comparativos bimestrales de cobertura de personal en Centroamérica. Marzo – Octubre 2026.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="data/datos.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+  <header class="hero" id="inicio">
+    <div class="hero__inner container">
+      <div class="hero__top">
+        <div class="brand">
+          <span class="brand__mark" aria-hidden="true">R</span>
+          <span class="brand__text"><strong>GRUPO ROLSA</strong><span>CANAM Centroamérica</span></span>
+        </div>
+        <span class="hero__tag">Reporte regional · 2026</span>
+      </div>
+      <div class="hero__main">
+        <div class="hero__copy">
+          <p class="eyebrow">Gestión de ausencias · Indicadores regionales</p>
+          <h1>Ausencias no cubiertas <span>Región 2026</span></h1>
+          <p class="hero__lead">Evolución mensual y comparativos bimestrales de la cobertura de personal en Centroamérica. <strong>Marzo – Octubre 2026.</strong></p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" id="btn-descargar" href="descargas/reporte-ausencias-no-cubiertas-region.xlsx" download>Descargar Excel original</a>
+            <button class="btn btn--ghost" type="button" id="btn-imprimir">Imprimir / PDF</button>
+          </div>
+        </div>
+        <dl class="hero__meta" aria-label="Datos del reporte">
+          <div><dt>Periodo</dt><dd>Mar – Oct 2026</dd></div>
+          <div><dt>Países</dt><dd>5</dd></div>
+          <div><dt>Fuente actualizada</dt><dd id="meta-actualizado">—</dd></div>
+        </dl>
+      </div>
+    </div>
+  </header>
+
+  <nav class="subnav" aria-label="Secciones del reporte">
+    <div class="subnav__inner container">
+      <a href="#resumen">Resumen</a>
+      <a href="#paises">Países</a>
+      <a href="#comparativos">Comparativos</a>
+      <a href="#tabla">Tabla de datos</a>
+      <a href="#notas">Notas</a>
+    </div>
+  </nav>
+
+  <main id="contenido">
+    <section class="filtros" aria-label="Filtros del tablero">
+      <div class="filtros__inner container">
+        <div class="filtro-grupo">
+          <span class="filtro-grupo__label" id="lbl-mes">Mes</span>
+          <div class="chips" id="chips-mes" role="group" aria-labelledby="lbl-mes"></div>
+        </div>
+        <div class="filtro-grupo">
+          <span class="filtro-grupo__label" id="lbl-pais">País</span>
+          <div class="chips" id="chips-pais" role="group" aria-labelledby="lbl-pais"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="main-grid container">
+      <section id="resumen" class="seccion" aria-labelledby="t-resumen">
+        <header class="seccion__head">
+          <div>
+            <p class="kicker" id="resumen-kicker">Octubre 2026</p>
+            <h2 id="t-resumen">Resumen regional</h2>
+          </div>
+          <p class="seccion__note" id="resumen-nota"></p>
+        </header>
+        <div id="alertas" class="alertas" aria-live="polite"></div>
+        <div class="kpis" id="kpis"></div>
+        <div class="tira" id="tira"></div>
+
+        <div class="grid-charts">
+          <article class="card chart-card">
+            <header class="card__head">
+              <div>
+                <h3>Evolución mensual</h3>
+                <p class="card__sub" id="trend-sub">Ausencias no cubiertas como % del total de ausencias de cada país</p>
+              </div>
+              <div class="seg" id="seg-tendencia" role="group" aria-label="Métrica de la gráfica de evolución">
+                <button type="button" data-metrica="pct" aria-pressed="true">% no cubiertas</button>
+                <button type="button" data-metrica="count" aria-pressed="false">N.º no cubiertas</button>
+              </div>
+            </header>
+            <div class="leyenda" id="leyenda-tendencia"></div>
+            <div class="chart-wrap" id="chart-tendencia"></div>
+            <p class="chart-foot">Haz clic en un mes de la gráfica para filtrarlo. Clic en la leyenda para ocultar o mostrar un país.</p>
+          </article>
+
+          <article class="card chart-card">
+            <header class="card__head">
+              <div>
+                <h3>Volumen y cobertura</h3>
+                <p class="card__sub" id="volumen-sub">—</p>
+              </div>
+            </header>
+            <div class="vol-legend" aria-hidden="true"><span><i class="dot dot--covered"></i>Cubiertas</span><span><i class="dot dot--uncovered"></i>No cubiertas</span></div>
+            <div class="volumen" id="chart-volumen"></div>
+            <p class="chart-foot" id="volumen-foot"></p>
+          </article>
+        </div>
+      </section>
+
+      <section id="paises" class="seccion" aria-labelledby="t-paises">
+        <header class="seccion__head">
+          <div>
+            <p class="kicker">Detalle por país</p>
+            <h2 id="t-paises">Comportamiento por país</h2>
+          </div>
+          <p class="seccion__note">Cifras del mes seleccionado. Toca una tarjeta para filtrar el tablero por ese país.</p>
+        </header>
+        <div class="paises-grid" id="paises-grid"></div>
+      </section>
+
+      <section id="comparativos" class="seccion" aria-labelledby="t-comparativos">
+        <header class="seccion__head">
+          <div>
+            <p class="kicker">Lectura bimestral</p>
+            <h2 id="t-comparativos">Comparativos por bimestre</h2>
+          </div>
+          <p class="seccion__note">Variación de ausencias no cubiertas entre los dos meses de cada bimestre, con las observaciones del archivo fuente.</p>
+        </header>
+        <div class="comparativos-grid" id="comparativos-grid"></div>
+      </section>
+
+      <section id="tabla" class="seccion" aria-labelledby="t-tabla">
+        <header class="seccion__head">
+          <div>
+            <p class="kicker">Serie completa</p>
+            <h2 id="t-tabla">Tabla de datos mensual</h2>
+          </div>
+          <div class="tabla-acciones">
+            <button class="btn btn--small" type="button" id="btn-csv">Descargar CSV</button>
+          </div>
+        </header>
+        <div class="card tabla-card">
+          <div class="tabla-toolbar">
+            <div class="seg seg--wrap" id="seg-metrica" role="group" aria-label="Indicador de la tabla"></div>
+            <p class="tabla-hint" id="tabla-hint"></p>
+          </div>
+          <div class="tabla-scroll" id="tabla-contenedor"></div>
+        </div>
+      </section>
+
+      <section id="notas" class="seccion" aria-labelledby="t-notas">
+        <header class="seccion__head">
+          <div>
+            <p class="kicker">Transparencia</p>
+            <h2 id="t-notas">Notas y calidad de los datos</h2>
+          </div>
+        </header>
+        <div class="notas-grid">
+          <article class="card notas-card">
+            <h3>Observaciones detectadas en la fuente</h3>
+            <div id="notas-calidad"></div>
+          </article>
+          <article class="card notas-card">
+            <h3>Criterios del tablero</h3>
+            <div id="notas-criterios"></div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner container">
+      <div>
+        <p class="footer__brand">GRUPO ROLSA <span>· CANAM Centroamérica</span></p>
+        <p id="footer-credito"></p>
+      </div>
+      <div class="footer__links">
+        <a id="link-excel" href="descargas/reporte-ausencias-no-cubiertas-region.xlsx" download>Excel original</a>
+        <a href="data/datos.json" target="_blank" rel="noopener">Datos JSON</a>
+        <span>Actualizado: <span id="footer-actualizado">—</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="tooltip" class="chart-tooltip" role="status" aria-hidden="true"></div>
+</body>
+</html>
