@@ -30,7 +30,7 @@
 
   var PAIS_IDS = PAISES.map(function (p) { return p.id; });
 
-  var COLORS = { NI: '#1d6a8a', HN: '#c8811f', SV: '#b8433a', GT: '#6554a3', CR: '#23815f' };
+  var COLORS = { NI: '#1f8fd6', HN: '#c9820f', SV: '#7c63d8', GT: '#d6538c', CR: '#0f9e8f' };
   var MARKERS = { NI: 'circle', HN: 'square', SV: 'triangle', GT: 'diamond', CR: 'ring' };
 
   var METRICAS = {
@@ -165,7 +165,7 @@
   }
   function markerSvg(pid, x, y, r, color) {
     var shape = MARKERS[pid] || 'circle';
-    var halo = 'stroke="#fffdf9" stroke-width="1.6"';
+    var halo = 'stroke="#ffffff" stroke-width="1.6"';
     if (shape === 'square') {
       return '<rect class="serie-point" x="' + (x - r).toFixed(1) + '" y="' + (y - r).toFixed(1) + '" width="' + (r * 2).toFixed(1) + '" height="' + (r * 2).toFixed(1) + '" rx="1.6" fill="' + color + '" ' + halo + '/>';
     }
@@ -176,7 +176,7 @@
       return '<path class="serie-point" d="M ' + x.toFixed(1) + ' ' + (y - r - 1.4).toFixed(1) + ' L ' + (x + r + 1.4).toFixed(1) + ' ' + y.toFixed(1) + ' L ' + x.toFixed(1) + ' ' + (y + r + 1.4).toFixed(1) + ' L ' + (x - r - 1.4).toFixed(1) + ' ' + y.toFixed(1) + ' Z" fill="' + color + '" ' + halo + ' stroke-linejoin="round"/>';
     }
     if (shape === 'ring') {
-      return '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (r + 0.8).toFixed(1) + '" fill="#fffdf9"/><circle class="serie-point" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (r - 0.4).toFixed(1) + '" fill="none" stroke="' + color + '" stroke-width="2.8"/>';
+      return '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (r + 0.8).toFixed(1) + '" fill="#ffffff"/><circle class="serie-point" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (r - 0.4).toFixed(1) + '" fill="none" stroke="' + color + '" stroke-width="2.8"/>';
     }
     return '<circle class="serie-point" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + r + '" fill="' + color + '" ' + halo + '/>';
   }
@@ -636,7 +636,7 @@
     var cards = [
       {
         cls: 'kpi--uncovered', campo: 'noCubiertas', label: 'Ausencias no cubiertas',
-        value: noCub, fmt: function (v) { return fmtInt(v); }, color: '#b9513a',
+        value: noCub, fmt: function (v) { return fmtInt(v); }, color: '#e8615a',
         foot: function () {
           if (noCub == null) return 'Sin dato de ausencias en la fuente para ' + (state.pais === 'todos' ? 'el mes seleccionado' : PAIS_BY_ID[state.pais].nombre) + '.';
           return fmtPct(pctNo) + ' de las ausencias del mes' + faltanTexto(faltanNo) + '.';
@@ -644,7 +644,7 @@
       },
       {
         cls: 'kpi--pct', campo: 'pctNoCubiertas', label: '% ausencias no cubiertas',
-        value: pctNo, fmt: function (v) { return fmtPct(v); }, color: '#b07a22',
+        value: pctNo, fmt: function (v) { return fmtPct(v); }, color: '#c9820f',
         foot: function () {
           if (pctNo == null) return 'No hay ausencias registradas para calcular el indicador.';
           return 'Sobre ' + fmtInt(noCub) + ' no cubiertas de ' + fmtInt(total) + ' ausencias' + faltanTexto(faltanTotal) + '.';
@@ -652,7 +652,7 @@
       },
       {
         cls: 'kpi--coverage', campo: 'pctCubiertas', label: '% ausencias cubiertas',
-        value: pctCub, fmt: function (v) { return fmtPct(v); }, color: '#2c8a76',
+        value: pctCub, fmt: function (v) { return fmtPct(v); }, color: '#1aa38d',
         foot: function () {
           if (pctCub == null) return 'No hay ausencias registradas para calcular el indicador.';
           return fmtInt(cub) + ' ausencias cubiertas de ' + fmtInt(total) + '.';
@@ -660,7 +660,7 @@
       },
       {
         cls: 'kpi--total', campo: 'totalAusencias', label: 'Total de ausencias',
-        value: total, fmt: function (v) { return fmtInt(v); }, color: '#16586b',
+        value: total, fmt: function (v) { return fmtInt(v); }, color: '#1f8fd6',
         foot: function () {
           if (total == null) return 'Sin dato de ausencias en la fuente.';
           return 'Suma de los países con dato' + faltanTexto(faltanTotal) + '.';
@@ -776,7 +776,7 @@
 
       out.push('<div class="pais-card__rows">');
       out.push('<div class="pais-card__row"><span>Cubiertas</span><b>' + (ok ? fmtInt(r.cubiertas) + ' (' + fmtPct(pctC) + ')' : '—') + '</b></div>');
-      out.push('<div class="pais-card__row"><span>Colaboradores activos</span><b>' + (r && isNum(r.colaboradoresActivos) ? fmtInt(r.colaboradoresActivos) : '—') + '</b></div>');
+      out.push('<div class="pais-card__row"><span>Colaboradores</span><b>' + (r && isNum(r.colaboradoresActivos) ? fmtInt(r.colaboradoresActivos) : '—') + '</b></div>');
       out.push('<div class="pais-card__row"><span>Ausencias / colab.</span><b>' + (r && isNum(r.ausenciasPorColaborador) ? fmtDec(r.ausenciasPorColaborador, 2) : '—') + '</b></div>');
       out.push('<div class="pais-card__row"><span>Superv. · comodines</span><b>' + (r && isNum(r.supervisores) ? fmtInt(r.supervisores) : '—') + ' · ' + (r && isNum(r.comodinesFijos) ? fmtInt(r.comodinesFijos) : '—') + '</b></div>');
       out.push('</div>');
@@ -908,9 +908,9 @@
     var heatBg = function (v) {
       if (!def.heat || !isNum(v)) return '';
       var alpha;
-      if (def.heat === 'bad') alpha = 0.30 * (v / (heatMax || 1));
-      else alpha = 0.06 + 0.28 * ((v - heatMin) / ((heatMax - heatMin) || 1));
-      var rgb = def.heat === 'bad' ? '200,90,64' : '44,138,118';
+      if (def.heat === 'bad') alpha = 0.26 * (v / (heatMax || 1));
+      else alpha = 0.05 + 0.24 * ((v - heatMin) / ((heatMax - heatMin) || 1));
+      var rgb = def.heat === 'bad' ? '232,97,90' : '42,168,144';
       return 'background-color:rgba(' + rgb + ',' + alpha.toFixed(3) + ');';
     };
 

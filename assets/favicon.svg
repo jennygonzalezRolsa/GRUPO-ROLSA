@@ -1,11 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#e7bb72"/>
-      <stop offset="1" stop-color="#c78938"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e3f8ff"/>
+      <stop offset=".45" stop-color="#98ddf1"/>
+      <stop offset="1" stop-color="#37a8c7"/>
     </linearGradient>
+    <radialGradient id="shine" cx=".3" cy=".25" r=".5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
   </defs>
-  <rect width="64" height="64" rx="14" fill="#0f3d4c"/>
-  <rect x="6" y="6" width="52" height="52" rx="11" fill="url(#g)"/>
-  <text x="32" y="45" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="38" fill="#0b2f3c">R</text>
+  <rect width="64" height="64" rx="15" fill="#0d748d"/>
+  <rect x="5" y="5" width="54" height="54" rx="13" fill="url(#bg)"/>
+  <ellipse cx="24" cy="19" rx="17" ry="11" fill="url(#shine)"/>
+  <text x="32" y="45" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-weight="800" font-size="36" fill="#063b4b">R</text>
 </svg>

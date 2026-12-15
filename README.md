@@ -26,7 +26,7 @@ Todo el sitio es HTML, CSS y JavaScript sin dependencias externas ni CDN: funcio
 GRUPO-ROLSA/
 ├─ index.html                         Página única del tablero
 ├─ assets/
-│  ├─ css/styles.css                  Estilos (incluye responsive e impresión)
+│  ├─ css/styles.css                  Estilos Cleancore (hielo, aqua, menta y teal; responsive e impresión)
 │  ├─ js/app.js                       Lógica del tablero y gráficos SVG
 │  └─ favicon.svg
 ├─ data/
