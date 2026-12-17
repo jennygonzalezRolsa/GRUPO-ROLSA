@@ -6,8 +6,8 @@ window.DATOS = {
                  "organizacion":  "Grupo Rolsa · CANAM Centroamérica",
                  "elaboradoPor":  "Jenny González — Asistente de Dirección Regional de Operaciones",
                  "fuente":  "reporte de ausencias no cubiertas REGION.xlsx",
-                 "fuenteActualizada":  "2026-11-30",
-                 "fuenteSha256":  "9c44e139819edc00",
+                 "fuenteActualizada":  "2026-12-17",
+                 "fuenteSha256":  "cbe1791ea2cca1fd",
                  "descarga":  "descargas/reporte-ausencias-no-cubiertas-region.xlsx",
                  "mesesCubiertos":  [
                                         "marzo",
@@ -922,20 +922,6 @@ window.DATOS = {
                                                     "tipo":  "Etiqueta de total",
                                                     "etiquetaFuente":  "TOTAL AUSENCIAS JUNIO",
                                                     "tratamiento":  "Se muestra como \u0027Total ausencias septiembre\u0027."
-                                                },
-                                                {
-                                                    "hoja":  "OCTUBRE 2026",
-                                                    "celda":  "A3",
-                                                    "tipo":  "Encabezado de sección",
-                                                    "etiquetaFuente":  "COLABORADORES ACTIVOS SEPTIEMBRE 2026",
-                                                    "tratamiento":  "Se usa \u0027Octubre 2026\u0027 como mes de la hoja."
-                                                },
-                                                {
-                                                    "hoja":  "OCTUBRE 2026",
-                                                    "celda":  "A10",
-                                                    "tipo":  "Etiqueta de total",
-                                                    "etiquetaFuente":  "TOTAL AUSENCIAS JUNIO",
-                                                    "tratamiento":  "Se muestra como \u0027Total ausencias octubre\u0027."
                                                 }
                                             ],
                     "desgloseFaltante":  [
